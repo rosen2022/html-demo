@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dify知识库技术路线图 - 16:9</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0d47a1 0%, #1976D2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-top: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976D2 100%);
+            color: white;
+            padding: 30px 20px 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 280px 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 25px;
+            padding: 25px;
+            position: relative;
+        }
+        
+        /* 智能体卡片布局 */
+        .agent-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 6px solid;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .agent-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        
+        .agent-02 { 
+            border-left-color: #E91E63;
+            grid-column: 1;
+            grid-row: 1;
+        }
+        
+        .agent-01 { 
+            border-left-color: #1976D2;
+            grid-column: 1;
+            grid-row: 2;
+        }
+        
+        .agent-03 { 
+            border-left-color: #43A047;
+            grid-column: 3;
+            grid-row: 1 / 3;
+        }
+        
+        .knowledge-center {
+            grid-column: 2;
+            grid-row: 1 / 3;
+            background: linear-gradient(135deg, #F57C00 0%, #FF9800 100%);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(245, 124, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            margin: 20px 0 50px 0;
+        }
+        
+        .knowledge-center::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse 3s infinite;
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .agent-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .agent-02 .agent-icon { background: #E91E63; }
+        .agent-01 .agent-icon { background: #1976D2; }
+        .agent-03 .agent-icon { background: #43A047; }
+        
+        .agent-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            line-height: 1.2;
+        }
+        
+        .agent-subtitle {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 2px;
+        }
+        
+        .agent-content {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #34495e;
+        }
+        
+        .knowledge-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .knowledge-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* 连接线动画 */
+        .connection-line {
+            position: absolute;
+            z-index: 1;
+        }
+        
+        /* 从02到知识库的箭头 */
+        .arrow-02-to-kb {
+            top: 25%;
+            left: calc(33.33% - 40px);
+            width: 80px;
+            height: 3px;
+            background: #E91E63;
+            transform: rotate(-15deg);
+        }
+        
+        .arrow-02-to-kb::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid #E91E63;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        /* 从知识库到01的箭头 */
+        .arrow-kb-to-01 {
+            bottom: 25%;
+            left: calc(33.33% - 40px);
+            width: 80px;
+            height: 3px;
+            background: #1976D2;
+            transform: rotate(15deg);
+        }
+        
+        .arrow-kb-to-01::after {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-right: 12px solid #1976D2;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        /* 从知识库到03的箭头 */
+        .arrow-kb-to-03 {
+            top: 30%;
+            right: calc(33.33% - 45px);
+            width: 90px;
+            height: 3px;
+            background: #43A047;
+            transform: rotate(15deg);
+        }
+        
+        .arrow-kb-to-03::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid #43A047;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        /* 从03到知识库的箭头 */
+        .arrow-03-to-kb {
+            bottom: 25%;
+            right: calc(33.33% - 40px);
+            width: 80px;
+            height: 3px;
+            background: #43A047;
+            transform: rotate(15deg);
+        }
+        
+        .arrow-03-to-kb::after {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-right: 12px solid #43A047;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        /* 流程标签 */
+        .flow-label {
+            position: absolute;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 3;
+        }
+        
+        .label-input {
+            top: 30%;
+            left: calc(33.33% - 65px);
+            color: #E91E63;
+            border: 1px solid #E91E63;
+        }
+        
+        .label-retrieve {
+            bottom: 20%;
+            left: calc(33.33% - 35px);
+            color: #1976D2;
+            border: 1px solid #1976D2;
+        }
+        
+        .label-reference {
+            top: 20%;
+            right: calc(33.33% - 45px);
+            color: #43A047;
+            border: 1px solid #43A047;
+        }
+        
+        .label-feedback {
+            bottom: 20%;
+            right: calc(33.33% - 45px);
+            color: #43A047;
+            border: 1px solid #43A047;
+        }
+        
+        /* 底部技术特性 */
+        .tech-summary {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(52, 73, 94, 0.95);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        /* 动画效果 */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .agent-card {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        .agent-02 { animation-delay: 0.2s; }
+        .agent-01 { animation-delay: 0.4s; }
+        .agent-03 { animation-delay: 0.6s; }
+        .knowledge-center { animation-delay: 0.8s; }
+        
+        /* 响应式适配 */
+        @media (max-width: 1200px) {
+            .title { font-size: 28px; }
+            .agent-title { font-size: 16px; }
+            .agent-content { font-size: 12px; }
+            .knowledge-title { font-size: 20px; }
+        }
+        
+        /* 强调重点信息 */
+        .highlight {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🔄 Dify知识库在AI智能体矩阵中的技术路线图</div>
+            <div class="subtitle">三智能体协同 · 知识闭环更新 · RAG检索增强</div>
+        </div>
+        
+        <div class="main-content">
+            <!-- 02 超速文档助手 -->
+            <div class="agent-card agent-02">
+                <div class="agent-header">
+                    <div class="agent-icon">📄</div>
+                    <div>
+                        <div class="agent-title">02 超速文档助手</div>
+                        <div class="agent-subtitle">智能文档处理与标准化</div>
+                    </div>
+                </div>
+                <div class="agent-content">
+                    <strong>输入：</strong>多格式文档（PDF、Word、图片）<br>
+                    <strong>处理：</strong>条件分支路由 + 视觉识别 + 文档提取<br>
+                    <strong>输出：</strong>生成<span class="highlight">RAG友好</span>的结构化知识内容
+                </div>
+            </div>
+            
+            <!-- 01 知识库问答员 -->
+            <div class="agent-card agent-01">
+                <div class="agent-header">
+                    <div class="agent-icon">🤖</div>
+                    <div>
+                        <div class="agent-title">01 知识库问答员</div>
+                        <div class="agent-subtitle">精准秒级问答系统</div>
+                    </div>
+                </div>
+                <div class="agent-content">
+                    <strong>检索：</strong>问题分类器 → 多知识库并行查询<br>
+                    <strong>推理：</strong>DeepSeek-Reasoner引擎<br>
+                    <strong>性能：</strong>平均响应时间<span class="highlight">12秒</span>
+                </div>
+            </div>
+            
+            <!-- Dify知识库中心 -->
+            <div class="knowledge-center">
+                <div class="knowledge-title">🧠 Dify知识库核心</div>
+                <div style="font-size: 14px; margin-bottom: 10px;">统一知识存储与智能检索中心</div>
+                
+                <div class="knowledge-features">
+                    <div class="feature-item">
+                        <strong>📚 四大专业库：</strong>数据标准、数据质量、监管统计、报表管理
+                    </div>
+                    <div class="feature-item">
+                        <strong>🔍 检索增强：</strong>多向量索引 + 重排序模型 + 语义匹配
+                    </div>
+                    <div class="feature-item">
+                        <strong>⚡ 实时更新：</strong>新文档自动入库，确保知识时效性
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 03 深度研究员 -->
+            <div class="agent-card agent-03">
+                <div class="agent-header">
+                    <div class="agent-icon">🔬</div>
+                    <div>
+                        <div class="agent-title">03 深度研究员</div>
+                        <div class="agent-subtitle">综合研究与报告生成</div>
+                    </div>
+                </div>
+                <div class="agent-content">
+                    <strong>数据源：</strong>Tavily开放搜索 + Dify知识库检索<br>
+                    <strong>分析：</strong>多轮对话 → 四维度深度研究<br>
+                    <strong>输出：</strong>结构化报告 + <span class="highlight">知识反哺</span><br><br>
+                    
+                    <strong>闭环机制：</strong>研究成果再次丰富知识库，实现知识的持续积累与优化
+                </div>
+            </div>
+            
+            <!-- 连接线和标签 -->
+            <div class="connection-line arrow-02-to-kb"></div>
+            <div class="connection-line arrow-kb-to-01"></div>
+            <div class="connection-line arrow-kb-to-03"></div>
+            <div class="connection-line arrow-03-to-kb"></div>
+            
+            <div class="flow-label label-input">📥 标准化内容输入</div>
+            <div class="flow-label label-retrieve">🔍 实时检索问答</div>
+            <div class="flow-label label-reference">📊 知识整合参考</div>
+            <div class="flow-label label-feedback">📝 非标内容输入</div>
+        </div>
+        
+        <div class="tech-summary">
+            🛠️ 技术特点：闭环知识更新 · 专业化分工协同 · RAG检索加速 · 条件分支优化
+        </div>
+    </div>
+</body>
+</html>
